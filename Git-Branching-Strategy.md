@@ -43,7 +43,11 @@ git checkout -b an/feat/126</p>
 </li>
 <li>
 <p>각자 기능 개발을 마친 후 PR을 아래 브랜치 방향대로 작성한다.
-<code>an/dev</code> ← <code>an/feat/123</code></p>
+an/dev ← an/feat/123</p>
+<p>PR 작성 이전 로컬에서 dev 브랜치를 pull한다.</p>
+<p>&lt;aside&gt;
+💡 이때 pull은 rebase가 아닌 merge 형태로 한다 (git config pull.rebase false)</p>
+<p>&lt;/aside&gt;</p>
 </li>
 <li>
 <p>해당 PR에 대해 코드 리뷰를 완료한 뒤 PR을 reabse한다. (<code>Merge</code> 나 <code>Squash</code> 는 적용하지 않는다.)</p>
@@ -105,22 +109,22 @@ Commit message 🚑 <code>:ambulance: resolve some problem</code></p>
 
 아이콘 | 코드 | 설명 | 원문
 -- | -- | -- | --
-✨ | `:sparkles:` | 새 기능 | Introduce new features.
-♻️ | `:recycle:` | 코드 리팩토링 | Refactor code.
-🔥 | `:fire:` | 코드/파일 삭제 | Remove code or files.
-🐛 | `:bug:` | 버그 수정 | Fix a bug.
-✅ | `:white_check_mark:` | 테스트 추가/수정 | Add or update tests.
-📝 | `:memo:` | 문서 추가/수정 | Add or update documentation.
-💄 | `:lipstick:` | UI/스타일 파일 추가/수정 | Add or update the UI and style files.
-➕ | `:heavy_plus_sign:` | 의존성 추가 | Add a dependency.
-➖ | `:heavy_minus_sign:` | 의존성 제거 | Remove a dependency.
-🔧 | `:wrench:` | 구성 파일 추가/삭제 | Add or update configuration files.
-⏪ | `:rewind:` | 변경 내용 되돌리기 | Revert changes.
-🚚 | `:truck:` | 리소스 이동, 이름 변경 | Move or rename resources (e.g.: files paths routes).
-💡 | `:bulb:` | 주석 추가/수정 | Add or update comments in source code.
-🎉 | `:tada:` | 프로젝트 시작 | Begin a project.
-💩 | `:poop:` | 똥싼 코드 | Write bad code that needs to be improved.
-🍻 | `:beers:` | 술 취해서 쓴 코드 | Write code drunkenly.
+✨ | :sparkles: | 새 기능 | Introduce new features.
+♻️ | :recycle: | 코드 리팩토링 | Refactor code.
+🔥 | :fire: | 코드/파일 삭제 | Remove code or files.
+🐛 | :bug: | 버그 수정 | Fix a bug.
+✅ | :white_check_mark: | 테스트 추가/수정 | Add or update tests.
+📝 | :memo: | 문서 추가/수정 | Add or update documentation.
+💄 | :lipstick: | UI/스타일 파일 추가/수정 | Add or update the UI and style files.
+➕ | :heavy_plus_sign: | 의존성 추가 | Add a dependency.
+➖ | :heavy_minus_sign: | 의존성 제거 | Remove a dependency.
+🔧 | :wrench: | 구성 파일 추가/삭제 | Add or update configuration files.
+⏪ | :rewind: | 변경 내용 되돌리기 | Revert changes.
+🚚 | :truck: | 리소스 이동, 이름 변경 | Move or rename resources (e.g.: files paths routes).
+💡 | :bulb: | 주석 추가/수정 | Add or update comments in source code.
+🎉 | :tada: | 프로젝트 시작 | Begin a project.
+💩 | :poop: | 똥싼 코드 | Write bad code that needs to be improved.
+🍻 | :beers: | 술 취해서 쓴 코드 | Write code drunkenly.
 
 
-<!-- notionvc: bcab6ede-0758-4d79-a4ff-6ba3167fc010 -->
+<!-- notionvc: 4bea4a44-dcc3-4ed9-8730-3f6b78e64538 -->
