@@ -36,14 +36,71 @@
 
 <br>
 
-### 3-3. 팀원의 사용 경험
+### 3-3. 사용 경험
 숙달도가 있는 라이브러리를 활용하여 빠른 구현 추구
 
 <br>
 
 ## 4. 적용
-### 4-1. Module 구성
+### 4-1. Module
+#### 4-1-1. Module 구성
+* Remote
+  * NetworkModule
 
+* Local
+  * DatabaseModule
+  * DataStoreModule
+
+* Data Source
+  * DataSourceModule
+
+* Repository
+  * RepositoryModule
+
+<br>
+
+#### 4-1-2. Module 정의 방식
+* 모듈을 `object`로 정의하고 내부에 `@Provides` 함수 정의
+
+  → 필요한 의존성 생성 시 외부 라이브러리를 활용해야 하는 경우, 구체적인 구현체를 반환하는 함수 정의
+  
+```
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+    @Provides
+    @Singleton
+    fun provideRecipeDatabase(
+        @ApplicationContext context: Context,
+    ): RecipeDatabase = RecipeDatabase.getInstance(context)
+
+    @Provides
+    @Singleton
+    fun provideRecipeStepDao(recipeDatabase: RecipeDatabase): RecipeStepDao = recipeDatabase.recipeStepDao()
+}
+```
+<br>
+
+* 모듈을 `interface`로 정의하고 내부에 `@Binds` 함수 정의
+
+  → 객체에 필요한 의존성이 외부 라이브러리를 활용하지 않는 경우
+
+```
+@Module
+@InstallIn(SingletonComponent::class)
+interface DataSourceModule {
+    @Binds
+    fun bindAuthorizationRemoteDataSource(
+        defaultAuthorizationRemoteDataSource: DefaultAuthorizationRemoteDataSource,
+    ): AuthorizationRemoteDataSource
+
+    @Binds
+    fun bindSessionLocalDataSource(defaultSessionLocalDataSource: DefaultSessionLocalDataSource): SessionLocalDataSource
+}
+```
+
+<br>
 
 ### 4-2. 생명주기 관리
-
+* 모든 의존성을 애플리케이션 전역의 생명주기 동안 싱글톤으로 사용 중
+* 각 컴포넌트의 의존성에 맞게 생명주기를 관리할 필요성 떨어짐
